@@ -1,0 +1,46 @@
+@import url("colors.css");
+@import url("navStyle.css");
+
+  body {
+    font-family: Arial, sans-serif;
+    background: var(--gradient);
+    padding: 30px;
+  }
+
+  .boxes {
+    display: flex;
+    gap: 20px;
+  }
+
+  .box {
+    width: 30%;
+    min-height: 300px;
+    background: white;
+    border: 2px dashed #aaa;
+    border-radius: 10px;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  .box h3 {
+    margin-top: 0;
+    text-align: center;
+  }
+
+  .card {
+    background: #fc86d9;
+    color: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: grab;
+  }
+
+  .card:active {
+    cursor: grabbing;
+  }
+
+  .box.drag-over {
+    border-color: #6c00aa;
+    background: #e8f1ff;
+  }

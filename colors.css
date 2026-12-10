@@ -1,0 +1,7 @@
+/* colors.css */
+:root {
+    --purple: #CA9DE0;
+    --gradient: linear-gradient(145deg, #ca9de0 0%, #672289 100%);
+    --error: #ae1a29;
+    --success: #155724;
+}
