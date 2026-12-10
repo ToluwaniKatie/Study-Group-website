@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Movable Cards Between Boxes</title>
+    <link rel="stylesheet" href="../css/tl.css">
+</head>
+
+  <body>
+    <header>
+      <div class="brand">
+        <img class="logo" src="../images/icon.png" alt="icon">
+      </div>
+
+        <div id="nav1">  
+          <ul class="nav_links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="chatIndex.html">Chat</a></li>
+            <li><a href="location.html">Locations</a></li>
+            <li><a href="tl.html">Mumander</a></li>
+            <li><a href="planner.html">Planner</a></li>
+            <li><a href="schedule.html">Calendar</a></li>
+          </ul>
+        </div>
+
+      
+
+    
+    </header>
+<body>
+
+<h2>Mumander</h2>
+<input type="text" id="cardInput" placeholder="Enter card text">
+<select id="boxSelect">
+  <option value="0">To Do</option>
+  <option value="1">In progress </option>
+  <option value="2">Done</option>
+</select>
+<button onclick="createCard()">Create Card</button>
+
+<div class="boxes">
+  <div class="box" ondragover="allowDrop(event)" ondrop="drop(event)">
+    <h3>To Do</h3>
+    <div class="card" draggable="true" ondragstart="drag(event)" id="card1">Card 1</div>
+    <div class="card" draggable="true" ondragstart="drag(event)" id="card2">Card 2</div>
+  </div>
+
+  <div class="box" ondragover="allowDrop(event)" ondrop="drop(event)">
+    <h3>In progress</h3>
+    <div class="card" draggable="true" ondragstart="drag(event)" id="card3">Card 3</div>
+  </div>
+
+  <div class="box" ondragover="allowDrop(event)" ondrop="drop(event)">
+    <h3>Done</h3>
+  </div>
+</div>
+
+<script>
+  let draggedCard = null;
+
+  function drag(event) {
+    draggedCard = event.target;
+  }
+
+  function allowDrop(event) {
+    event.preventDefault();
+    event.currentTarget.classList.add("drag-over");
+  }
+
+  function drop(event) {
+    event.preventDefault();
+    event.currentTarget.classList.remove("drag-over");
+    event.currentTarget.appendChild(draggedCard);
+  }
+
+  document.querySelectorAll(".box").forEach(box => {
+    box.addEventListener("dragleave", () => {
+      box.classList.remove("drag-over");
+    });
+  });
+
+  let cardCounter = 4;
+
+function createCard() {
+
+  const text = document.getElementById("cardInput").value;
+  const boxIndex = document.getElementById("boxSelect").value;
+
+  if (text.trim() === "") return;
+
+  const newCard = document.createElement("div");
+
+  newCard.className = "card";
+  newCard.textContent = text;
+  newCard.id = "card" + cardCounter++;
+  newCard.draggable = true;
+
+  newCard.ondragstart = drag;
+
+  const boxes = document.querySelectorAll(".box");
+  boxes[boxIndex].appendChild(newCard);
+
+  document.getElementById("cardInput").value = "";
+}
+</script>
+
+</body>
+</html>
